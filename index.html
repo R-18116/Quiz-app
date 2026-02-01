@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Next-Level Quiz App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="quiz-container">
+  <header>
+    <h2>🧠 Smart Quiz Challenge</h2>
+    <button id="themeToggle">🌙</button>
+  </header>
+
+  <!-- Category Selector -->
+  <div id="categorySelect">
+    <label>Select Category:</label>
+    <select id="category" onchange="startQuiz()">
+      <option value="all">All</option>
+      <option value="js">JavaScript</option>
+      <option value="math">Math</option>
+      <option value="gk">General Knowledge</option>
+    </select>
+  </div>
+
+  <div id="quizArea" class="hidden">
+    <div id="progress">
+      <div id="progress-bar"></div>
+    </div>
+
+    <p id="timer">⏱ Time: 15s</p>
+
+    <h3 id="question">Question text</h3>
+
+    <div class="options">
+      <button onclick="selectAnswer(0)"></button>
+      <button onclick="selectAnswer(1)"></button>
+      <button onclick="selectAnswer(2)"></button>
+      <button onclick="selectAnswer(3)"></button>
+    </div>
+
+    <p id="feedback"></p>
+
+    <button id="nextBtn" onclick="nextQuestion()">Next ➡</button>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="result" class="hidden">
+    <h2>🏆 Quiz Completed</h2>
+    <p id="finalScore"></p>
+    <p id="remark"></p>
+    <button onclick="restartQuiz()">🔁 Restart Quiz</button>
+  </div>
+
+  <!-- Leaderboard -->
+  <div id="leaderboard">
+    <h3>🏅 Leaderboard</h3>
+    <ul id="leaderboardList"></ul>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
